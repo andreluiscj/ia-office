@@ -224,9 +224,24 @@ function obsidianSettings(vault: string) {
   }
 }
 
+/** A request folder with tasks but no _Pedido.md (the Lead skipped it): write a minimal one so the request shows up everywhere. */
+function ensureRequestNotes(vault: string) {
+  for (const p of ls(join(vault, "Projetos"))) for (const s of ls(join(vault, "Projetos", p, "Pedidos"))) {
+    const rel = `Projetos/${p}/Pedidos/${s}`, dir = join(vault, rel);
+    if (!isDir(dir) || existsSync(join(dir, "_Pedido.md"))) continue;
+    const files = ls(dir).filter(f => f.endsWith(".md") && !f.startsWith("_"));
+    if (!files.length || Date.now() - Math.max(...files.map(f => mtime(join(dir, f)))) < 5000) continue;
+    const st = files.map(f => readNote(join(dir, f))?.meta.status ?? "");
+    const status = st.some(x => /^bloquead[oa]$/.test(x)) ? "bloqueado" : st.every(x => DONE.test(x)) ? "concluido" : "em andamento";
+    const rep = ls(join(vault, "Projetos", p, "Relatorios")).find(f => f.replace(/\.md$/, "").endsWith(" " + s));
+    writeIfChanged(join(dir, "_Pedido.md"), `---\ntipo: pedido\nprojeto: ${p}\nstatus: ${status}\natualizado: ${now()}${rep ? `\nrelatorio: ${q(`[[Projetos/${p}/Relatorios/${rep.replace(/\.md$/, "")}]]`)}` : ""}\n---\n# ${s}\n(Nota criada pelo índice: o Líder não escreveu o _Pedido.md deste pedido.)\n`);
+  }
+}
+
 export function refreshIndex(vault: string) {
   if (!vault || !existsSync(vault)) return;
   for (const d of ["00-Pedidos", "Projetos", "Equipe", "Arquivo", "90-Relatorios"]) mkdirSync(join(vault, d), { recursive: true });
+  ensureRequestNotes(vault);
   const projs = scan(vault);
   linkProps(vault, projs);
   const owners = team(vault, scan(vault));   // second scan: owners come from the freshly linked notes

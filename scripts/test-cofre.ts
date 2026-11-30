@@ -14,6 +14,8 @@ w("90-Relatorios/2026-01-01 loja.md", "# Relatório\n");
 w("00-Pedidos/novo.md", "---\nstatus: pronto\nprojeto: loja\n---\n# Novo pedido\n");
 await Bun.sleep(5200);   // notes written in the last 5 s are left alone on purpose
 
+w("Projetos/Solto/Pedidos/sem-pedido/T1 - X.md", "---\ntipo: tarefa\ndono: igor\nstatus: concluida\n---\n# X\n");
+await Bun.sleep(5200);
 const ok = (c: unknown, m: string) => { if (!c) { console.error("FAIL " + m); process.exit(1); } console.log("ok   " + m); };
 const dry = migrate(v, false);
 ok(dry.moves.length === 3 && existsSync(join(v, "10-Tarefas/loja")), "dry run lists 3 moves and moves nothing");
@@ -33,6 +35,7 @@ cv.nodes[0].x = 777; writeFileSync(join(v, "Projetos/Loja/Mapa.canvas"), JSON.st
 ok(JSON.parse(readFileSync(join(v, "Projetos/Loja/Mapa.canvas"), "utf8")).nodes[0].x === 777, "a node moved by the user stays where it is");
 const before = readFileSync(join(v, "Painel Geral.md"), "utf8"); refreshIndex(v);
 ok(before === readFileSync(join(v, "Painel Geral.md"), "utf8"), "refreshIndex is idempotent");
-ok(scan(v).length === 1 && scan(v)[0].requests[0].tasks.length === 2, "scan finds the project");
+ok(existsSync(join(v, "Projetos/Solto/Pedidos/sem-pedido/_Pedido.md")) && readNote(join(v, "Projetos/Solto/Pedidos/sem-pedido/_Pedido.md"))!.meta.status === "concluido", "a request folder without _Pedido.md gets one");
+ok(scan(v).length === 2 && scan(v).find(p => p.name === "Loja")!.requests[0].tasks.length === 2, "scan finds the project");
 rmSync(v, { recursive: true, force: true });
 console.log("all passed");

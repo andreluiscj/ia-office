@@ -163,7 +163,7 @@ Run `printenv OFFICE_VAULT` and `date "+%Y-%m-%d %H:%M"` once (not `echo $...`: 
 <vault>/Projetos/<project>/Pedidos/<slug>/T<n> - <title>.md   one per delegation
 <vault>/Projetos/<project>/Relatorios/<YYYY-MM-DD> <slug>.md  the final report
 ```
-`<project>` is the request's `projeto` value (the project's folder name; create the folders when missing). Never write the hub notes, `Painel Geral`, canvases, `Equipe/` or `.base` files: the executor rebuilds them (hub, links in properties, maps) by itself, and it also turns `projeto`, `pedido` and `dono` into links. Write those three as plain text.
+Every T1-T3 request gets its `_Pedido.md` first, even on the fast T2 path; the executor only writes a placeholder when you forgot. `<project>` is the request's `projeto` value (the project's folder name; create the folders when missing). Never write the hub notes, `Painel Geral`, canvases, `Equipe/` or `.base` files: the executor rebuilds them (hub, links in properties, maps) by itself, and it also turns `projeto`, `pedido` and `dono` into links. Write those three as plain text.
 
 `_Pedido.md`, written right after grilling (or with the questions, when you are waiting for answers):
 ```
