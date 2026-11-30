@@ -13,6 +13,7 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, write
 import { homedir } from "node:os";
 import { isAbsolute, join } from "node:path";
 import { empresa, prepareVault, writeOfficeMcp, writeOfficeSettings } from "../server/agentes";
+import { type Note as NoteT, now, readNote, refreshIndex, setMeta } from "../server/cofre";
 
 const e = empresa();
 export const VAULT = (process.env.OFFICE_VAULT || e.cofre || "").replace(/\\/g, "/");
@@ -22,28 +23,9 @@ const LOG = join(homedir(), ".escritorio-virtual", "executor.log");
 
 const log = (m: string) => { const l = `${new Date().toISOString()} ${m}`; console.log(l); appendFileSync(LOG, l + "\n"); };
 
-// ---- frontmatter (flat key: value; the notes are ours, so a full YAML parser is not needed)
-type Note = { path: string; meta: Record<string, string>; body: string; raw: string };
-export function readNote(path: string): Note | null {
-  const raw = readFileSync(path, "utf8");
-  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  if (!m) return null;
-  const meta: Record<string, string> = {};
-  for (const line of m[1].split(/\r?\n/)) { const kv = line.match(/^([\w-]+):\s*(.*)$/); if (kv) meta[kv[1]] = kv[2].trim(); }
-  return { path, meta, body: m[2], raw };
-}
-export function setMeta(path: string, changes: Record<string, string>) {
-  const raw = readFileSync(path, "utf8");
-  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!m) return;
-  let fm = m[1];
-  for (const [k, v] of Object.entries(changes)) {
-    const re = new RegExp(`^${k}:.*$`, "m");
-    fm = re.test(fm) ? fm.replace(re, `${k}: ${v}`) : `${fm}\n${k}: ${v}`;
-  }
-  writeFileSync(path, raw.replace(m[0], `---\n${fm}\n---`));
-}
-export const now = () => { const d = new Date(), p = (n: number) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+// ---- frontmatter: lives in server/cofre.ts (properties may hold [[links]]; readNote returns them as plain text)
+export { readNote, setMeta, now };
+type Note = NoteT;
 
 function projectDir(name: string) {
   const n = name.replace(/\\/g, "/").replace(/^\[\[|\]\]$/g, "").trim();
@@ -122,6 +104,7 @@ function pending(): { note: Note; kind: "start" | "resume" }[] {
 }
 
 async function tick() {
+  try { refreshIndex(VAULT); } catch (x) { log(`índice do cofre: ${x}`); }   // hubs, painel, mapas e links; idempotente, sem tokens
   const jobs = pending().slice(0, Math.max(0, MAX_PARALLEL - running.size));
   await Promise.all(jobs.map(async ({ note, kind }) => {
     running.add(note.path);

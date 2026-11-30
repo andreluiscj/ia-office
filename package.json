@@ -17,6 +17,7 @@
     "demo": "bun scripts/demo.ts",
     "skills:install": "bun scripts/install-skills.ts",
     "skills:install:opcionais": "bun scripts/install-skills.ts --opcionais",
+    "office:cofre": "bun scripts/cofre.ts",
     "office:autostart": "bun scripts/autostart.ts install",
     "office:autostart:remover": "bun scripts/autostart.ts uninstall",
     "office:ligar": "bun scripts/autostart.ts start",

@@ -1,6 +1,7 @@
 // "Tasks" page data: the Office work queue as the Lead keeps it in the Obsidian vault.
 //   00-Pedidos/*.md            requests you wrote (the executor's inbox)
-//   10-Tarefas/<slug>/_Pedido.md + T<n> - <title>.md   each request and its delegations
+//   Projetos/<projeto>/Pedidos/<slug>/_Pedido.md + T<n> - <title>.md   each request and its delegations (see server/cofre.ts)
+//   10-Tarefas/<slug>/...      old flat layout, still read until the vault is migrated
 // Reading is free. Writing is limited to cancelTask (status of one request and its open tasks); resumeTask opens a terminal.
 import { existsSync, readdirSync, statSync, watch, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
@@ -18,11 +19,15 @@ export function tasks() {
     return n && { file: `00-Pedidos/${f}`, title: title(n.body, f.slice(0, -3)), meta: n.meta, body: n.body.trim(), updated: mtime(p) };
   }).filter(Boolean);
 
-  const root = join(VAULT, "10-Tarefas");
-  let slugs: string[] = [];
-  try { slugs = readdirSync(root).filter(s => { try { return statSync(join(root, s)).isDirectory(); } catch { return false; } }); } catch {}
-  const requests = slugs.map(slug => {
-    const dir = join(root, slug), head = existsSync(join(dir, "_Pedido.md")) ? readNote(join(dir, "_Pedido.md")) : null;
+  // request folders (vault-relative): the per-project layout first, then the old flat one. The folder name is the slug; the first one wins.
+  const dirs: string[] = [];
+  const subs = (d: string) => { try { return readdirSync(join(VAULT, d)).filter(s => { try { return statSync(join(VAULT, d, s)).isDirectory(); } catch { return false; } }); } catch { return []; } };
+  for (const p of subs("Projetos")) for (const s of subs(`Projetos/${p}/Pedidos`)) dirs.push(`Projetos/${p}/Pedidos/${s}`);
+  for (const s of subs("10-Tarefas")) dirs.push(`10-Tarefas/${s}`);
+  const seen = new Set<string>();
+  const requests = dirs.filter(d => { const s = d.split("/").pop()!; return seen.has(s) ? false : (seen.add(s), true); }).map(rel => {
+    const slug = rel.split("/").pop()!;
+    const dir = join(VAULT, rel), head = existsSync(join(dir, "_Pedido.md")) ? readNote(join(dir, "_Pedido.md")) : null;
     const items = mdFiles(dir).filter(f => f !== "_Pedido.md").map(f => {
       const n = readNote(join(dir, f));
       if (!n) return null;
@@ -30,7 +35,7 @@ export function tasks() {
       return { file: f, title: title(n.body, f.slice(0, -3)), meta: n.meta, brief: n.body.replace(/^##\s+Resultado[\s\S]*$/m, "").replace(/^#\s+.+$/m, "").trim(), result, updated: mtime(join(dir, f)) };
     }).filter(Boolean).sort((a: any, b: any) => a.file.localeCompare(b.file, undefined, { numeric: true }));
     return {
-      slug, title: head ? title(head.body, slug) : slug, meta: head?.meta ?? {},
+      slug, dir: rel, title: head ? title(head.body, slug) : slug, meta: head?.meta ?? {},
       request: head ? section(head.body, "Pedido") : "", decisions: head ? section(head.body, "Decisões") : "",
       tasks: items, updated: Math.max(mtime(join(dir, "_Pedido.md")), ...items.map((t: any) => t.updated)),
     };
@@ -46,7 +51,7 @@ function find(slug: string): Found | null {
   const t = tasks();
   const q = t.requests.find(r => r.slug === slug);
   if (q) {
-    const dir = join(VAULT, "10-Tarefas", q.slug);
+    const dir = join(VAULT, q.dir);
     return { slug, title: q.title, meta: q.meta, inbox: false, files: [join(dir, "_Pedido.md"), ...q.tasks.map((x: any) => join(dir, x.file))] };
   }
   const n: any = t.inbox.find((i: any) => i.file === slug);
@@ -90,8 +95,8 @@ export function resumeScript(slug: string): { dir: string; script: string } | { 
   if (!f) return { error: "task not found" };
   const dir = projectDir(f.meta.projeto ?? "");
   if (!dir) return { error: `project folder not found: ${f.meta.projeto || "(none)"}` };
-  const pedido = f.inbox ? join(VAULT, f.slug) : join(VAULT, "10-Tarefas", f.slug, "_Pedido.md");
-  const note = (f.inbox || existsSync(pedido) ? pedido : join(VAULT, "10-Tarefas", f.slug)).replace(/\\/g, "/");
+  const pedido = f.inbox ? join(VAULT, f.slug) : f.files[0];
+  const note = (f.inbox || existsSync(pedido) ? pedido : dirname(f.files[0])).replace(/\\/g, "/");
   const prompt = `Retome o pedido "${f.title}" do cofre do Obsidian: leia ${note}${f.inbox ? "" : " e as notas T* da mesma pasta"}, veja o que já está concluído e continue de onde parou, atualizando as notas. Não refaça o que já está concluído.`;
   const q = (v: string) => `'${v.replace(/'/g, "''")}'`;
   const sess = /^[0-9a-f-]{36}$/.test(f.meta.sessao ?? "") ? ` --resume ${f.meta.sessao}` : "";

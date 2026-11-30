@@ -48,6 +48,27 @@ Then set the **security level** for the audit: `L1` (default web app) or `L2` (p
 ### 6. Vertical slices
 Break the work into slices that each deliver one user-visible behavior end to end and can be tested alone. For each: owner role, files, dependency, expected evidence. First slice is the thinnest path that proves the design (walking skeleton).
 
+## Project CLAUDE.md (after step 6, T3 or first T2+ request in a project)
+
+Short and specific, because every session pays for it in tokens. Template:
+
+```
+# <project>
+<one line: what it is, who uses it>
+## Commands
+<install, run, test, build, lint: exact commands>
+## Structure
+<5-10 lines: where things live>
+## Decisions and conventions
+<settled in grilling and the ADRs; one line each, with the reason when it is not obvious>
+## Rules
+<security level, what never to touch, what needs the user's approval>
+## More
+<one line per longer document: path and when to read it>
+```
+
+Checks before you finish: under 100 lines; no secrets or personal data; nothing the code already says; commands tested. Part-of-tree rules go to `.claude/rules/<topic>.md` (`paths:` header). Do not overwrite an existing `CLAUDE.md`.
+
 ## Writing a project skill
 When asked to capture a repeated pattern as a skill, follow [reference/writing-office-skills.md](reference/writing-office-skills.md).
 

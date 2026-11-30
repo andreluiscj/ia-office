@@ -144,7 +144,6 @@ export function writeOfficeMcp() {
 export const OFFICE_VAULT_FILE = join(homedir(), ".escritorio-virtual", "office-vault.txt");
 const QUADRO = `filters:
   and:
-    - file.inFolder("10-Tarefas")
     - 'tipo == "tarefa"'
 views:
   - type: table
@@ -170,7 +169,7 @@ prioridade: normal
 Descreva o que você quer.
 `;
 export function prepareVault(dir: string) {
-  for (const d of ["00-Pedidos", "10-Tarefas", "20-Mapas", "90-Relatorios"]) mkdirSync(join(dir, d), { recursive: true });
+  for (const d of ["00-Pedidos", "Projetos", "Equipe", "Arquivo", "90-Relatorios"]) mkdirSync(join(dir, d), { recursive: true });   // layout: server/cofre.ts
   const q = join(dir, "Quadro.base"); if (!existsSync(q)) writeFileSync(q, QUADRO);
   const m = join(dir, "00-Pedidos", "_Modelo.md"); if (!existsSync(m)) writeFileSync(m, MODELO);
 }
