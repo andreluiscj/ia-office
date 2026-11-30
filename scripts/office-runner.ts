@@ -40,7 +40,7 @@ const ALLOW = [
   "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git ls-files:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(head:*)",
   "Bash(tail:*)", "Bash(grep:*)", "Bash(wc:*)", "Bash(printenv:*)", "Bash(date:*)", "Bash(graphify:*)",
   "Bash(bun test:*)","Bash(node --test:*)", "Bash(bun run:*)", "Bash(npm test:*)", "Bash(npm run:*)", "Bash(npx tsc:*)", "Bash(npx vitest:*)",
-  "Bash(npx eslint:*)", "Bash(npx playwright test:*)", "Bash(codex exec:*)", "Bash(npm audit:*)", "Bash(pnpm audit:*)", `Bash(node ${SCREEN_CHECK}:*)`,
+  "Bash(npx eslint:*)", "Bash(npx playwright test:*)", "Bash(codex exec:*)", "Bash(npm audit:*)", "Bash(pnpm audit:*)", "Bash(composer audit:*)", "Bash(pip-audit:*)", "Bash(gitleaks:*)", `Bash(node ${SCREEN_CHECK}:*)`,
   `Bash(node ${SCREEN_CHECK.replace("office-implementation/scripts/screen-check.cjs", "office-implementation/scripts/ai-look-check.cjs")}:*)`,
   `Bash(node ${SCREEN_CHECK.replace("office-implementation/scripts/screen-check.cjs", "office-design/scripts/rasterize.cjs")}:*)`,
   `Bash(node ${SCREEN_CHECK.replace("office-implementation/scripts/screen-check.cjs", "office-design/scripts/shot-url.cjs")}:*)`, `Bash(node ${SCREEN_CHECK.replace("office-implementation/scripts/screen-check.cjs", "office-design/scripts/look-diff.cjs")}:*)`,
