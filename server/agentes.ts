@@ -182,9 +182,9 @@ export function writeOfficeVault() {
   return dir;
 }
 
-/** Plugins desligados só nas sessões do Office: o ponytail injeta "faça o mínimo, pule o que der" em todo agente,
- *  e nos testes isso fez agentes pularem a checagem de tela. As outras sessões do Claude continuam com ele. */
-export const OFFICE_DISABLED_PLUGINS = ["ponytail@ponytail"];   // impeccable stays ON: Pedro and Igor use it for front-end work
+/** Plugins desligados só nas sessões do Office (lista vazia: nada a desligar; impeccable fica ligado, Pedro e Igor o usam no front-end).
+ *  O ponytail foi removido do projeto em 2026-11-30 (testado: sem economia de tokens). */
+export const OFFICE_DISABLED_PLUGINS: string[] = [];
 export const OFFICE_SETTINGS_FILE = join(homedir(), ".escritorio-virtual", "office-settings.json");
 export function writeOfficeSettings() {
   mkdirSync(join(homedir(), ".escritorio-virtual"), { recursive: true });
