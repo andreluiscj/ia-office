@@ -210,7 +210,7 @@ Everything stays in Claude Code's config folder (`~/.claude`, or the `CLAUDE_CON
 
 Outside `~/.claude`, the Office only uses `~/.escritorio-virtual/` (SQLite database and log).
 
-**Note:** the permissions and the git block apply to **all** Claude Code sessions, not just the Office's. Sessions opened with plain `claude` (no `--office`) do not show in the office: the hooks stay installed but ignore those sessions.
+**Note:** the permissions and the git block apply to **all** Claude Code sessions, not just the Office's. Sessions opened with plain `claude` in a terminal (no `--office`) do not show in the office: the hooks stay installed but ignore those sessions. Sessions from the **VS Code extension** do show, including the subagents they launch; set `OFFICE_IGNORE_VSCODE=1` to keep them out.
 
 ---
 
@@ -507,7 +507,7 @@ The old `skills:install` script is disabled on purpose: skills now come from the
 
 **Nobody shows up in the office**
 1. Run `bun run check` in the Office folder. It shows whether hooks are installed, the server is up and when the last event arrived.
-2. Check you opened the session with `claude --office` (plain `claude` does not show) and after setup.
+2. Check you opened the session with `claude --office` or in the VS Code extension (plain `claude` in a terminal does not show), and that you restarted it after setup.
 3. Check the server is on with `bun run office:status`.
 
 **`claude --office` says "unknown option"**
@@ -571,7 +571,7 @@ Claude Code ──hooks──▶ hooks/send.ts ──HTTP──▶ server (Bun) 
 ```
 
 - `claude --office` sets `CLAUDE_OFFICE=1`, updates the agents, starts the server if needed and opens `claude --agent office-ceo`.
-- `hooks/send.ts` receives each event's JSON and sends it to `http://127.0.0.1:7777/events`. If the session is not an Office one or the server is off, it exits in milliseconds without getting in Claude's way.
+- `hooks/send.ts` receives each event's JSON and sends it to `http://127.0.0.1:7777/events`. If the session is not an Office one (`claude --office` or the VS Code extension) or the server is off, it exits in milliseconds without getting in Claude's way.
 - `hooks/exigir-skill.ts` runs when an `office-*` agent tries to stop and blocks it if the transcript has no call to an `office-*` playbook skill.
 - The server stores everything in `~/.escritorio-virtual/escritorio.db` and notifies the screens over WebSocket.
 
