@@ -5,8 +5,13 @@ import { appendFileSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-// Só as sessões abertas com `claude --office` aparecem no escritório.
-if (process.env.CLAUDE_OFFICE !== "1") { try { await Bun.stdin.text(); } catch {} process.exit(0); }
+// Aparecem no escritório: as sessões abertas com `claude --office` (CLAUDE_OFFICE=1) e as da extensão do VS Code
+// (a extensão não passa pelo comando `claude --office`, mas o Claude Code marca o processo com CLAUDE_CODE_ENTRYPOINT=claude-vscode).
+// Os hooks dos subagentes herdam o ambiente da sessão, então os subagentes lançados no VS Code entram junto.
+// Para o VS Code ficar de fora, defina OFFICE_IGNORE_VSCODE=1.
+const reportToOffice = process.env.CLAUDE_OFFICE === "1"
+  || (process.env.CLAUDE_CODE_ENTRYPOINT === "claude-vscode" && process.env.OFFICE_IGNORE_VSCODE !== "1");
+if (!reportToOffice) { try { await Bun.stdin.text(); } catch {} process.exit(0); }
 
 const url = process.env.ESCRITORIO_URL ?? "http://127.0.0.1:7777/events";
 let line = "";
