@@ -8,6 +8,7 @@
     "start": "bun server/index.ts",
     "import": "bun scripts/import-transcripts.ts",
     "check": "bun scripts/check.ts",
+    "test:hook": "bun scripts/test-send.ts",
     "hooks:install": "bun scripts/install-hooks.ts install",
     "hooks:uninstall": "bun scripts/install-hooks.ts uninstall",
     "empresa:install": "bun scripts/install-company.ts install",
