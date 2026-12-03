@@ -147,7 +147,7 @@ export function syncAgents() {
 }
 
 /** Conectores (MCP) que a equipe usa. Os outros ficam fora das sessões do Office: cada um custa contexto em todo agente. */
-export const OFFICE_MCP = ["graphify", "context7", "21st"];
+export const OFFICE_MCP = ["graphify", "context7", "21st", "profitize"];
 export const OFFICE_MCP_FILE = join(homedir(), ".escritorio-virtual", "office-mcp.json");
 
 /** Grava a lista enxuta de conectores, lida do ~/.claude.json, para o `claude --office` usar com --strict-mcp-config. */
