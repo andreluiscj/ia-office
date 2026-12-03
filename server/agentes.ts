@@ -222,10 +222,13 @@ export function writeOfficeSettings() {
   return OFFICE_SETTINGS_FILE;
 }
 
-/** Copia os playbooks do Office (company/skills/office-*) para ~/.claude/skills, trocando a versão anterior. */
+/** Skills da equipe fora do padrão office-*, citadas pelos agentes. */
+export const OFFICE_EXTRA_SKILLS = ["efeito-site"];
+
+/** Copia os playbooks do Office (company/skills/office-* e OFFICE_EXTRA_SKILLS) para ~/.claude/skills, trocando a versão anterior. */
 export function syncSkills() {
   if (!existsSync(SKILLS_SRC)) return [];
-  const names = readdirSync(SKILLS_SRC).filter(n => n.startsWith("office-"));
+  const names = readdirSync(SKILLS_SRC).filter(n => n.startsWith("office-") || OFFICE_EXTRA_SKILLS.includes(n));
   for (const n of names) {
     rmSync(join(SKILLS_DEST, n), { recursive: true, force: true });
     cpSync(join(SKILLS_SRC, n), join(SKILLS_DEST, n), { recursive: true });
