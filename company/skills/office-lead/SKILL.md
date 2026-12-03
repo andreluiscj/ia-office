@@ -10,14 +10,15 @@ description: The Office Lead's playbook. Classifies a request into tiers T0-T3, 
 | Signal in the request | Tier |
 | --- | --- |
 | "what / why / how does", explain, compare, no file changes | T0 |
-| typo, copy, style tweak, one-function bug, up to 2 files | T1 |
+| text, label, link, color, size, spacing, remove or reorder: fully spelled out by the request | T1 express (agent file, section 2b: skip sections 2-6 and 9) |
+| one-function bug, up to 2 files | T1 |
 | new screen, endpoint, rule, integration; no auth or data-model change | T2 |
 | touches login, permissions, payments, personal data, a public contract | T2 with security, or T3 if the model itself changes |
 | new project or module, migration of real data, 3+ specialists, costs money | T3 |
 
 ## 2. Grill every new request (T1-T3)
 
-Every new request starts with the `grilling` skill (the user's `/grill-me`): a question costs the user seconds, a wrong assumption costs a whole agent round. Skip it only for T0, where reading is the answer.
+Every new request except express starts with the `grilling` skill (the user's `/grill-me`): a question costs the user seconds, a wrong assumption costs a whole agent round. Skip it only for T0, where reading is the answer.
 
 1. Read only what grilling needs to avoid asking for facts: the graph map and `git ls-files`. Facts are yours to find; decisions are the user's.
 2. Ask the frontier in **one message**, numbered, each with your recommended answer, worded so "yes" accepts it. Cover only what changes the work: scope and out of scope, who uses it, acceptance criteria, data and limits, look and feel for screens, security-relevant choices (who may see what).

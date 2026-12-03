@@ -5,6 +5,13 @@ description: The Office developer's playbook for implementing a fix or feature i
 
 # Office implementation playbook
 
+## 0. Express mode
+A brief starting with `Mode: express` is a small tweak, and this section replaces the rest of this playbook and your agent file's steps (Graphify, Impeccable, screen check, handoff file, memory):
+1. `Grep` the text or selector, read only those excerpts, edit with `Edit` (every language version of a text), update a test that asserted the old value.
+2. Run the project's test command once.
+3. Return at most 4 lines: files changed, `command → result`, anything the request asked that you did not do.
+If it turns out to need new logic, more than 3 source files, a diagnosis, input handling, login or personal data: change nothing more and return `NOT EXPRESS: <reason>`.
+
 Read one reference, only if the task touches it:
 - API, business rule, database, integration → [reference/backend.md](reference/backend.md)
 - screen, component, form, state → [reference/frontend.md](reference/frontend.md)

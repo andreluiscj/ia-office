@@ -101,9 +101,29 @@ Codex is a full second engine, as capable as Claude Code. Delegate self-containe
 `,
 };
 
+/** Preferências do usuário que valem em todo projeto: <cofre>/Preferencias.md, visível e editável no Obsidian.
+ *  Entram no texto de todos os agentes (sem gastar uma chamada de ferramenta e sem depender de alguém lembrar de ler).
+ *  Só os itens "- " da seção "Valem para todos os projetos", com limite de tamanho porque todo agente paga por eles. */
+export const PREFS_FILE = "Preferencias.md";
+const PREFS_SECTION = "## Valem para todos os projetos";
+export function preferences(dir = empresa().cofre) {
+  if (!dir) return "";
+  let text = "";
+  try { text = readFileSync(join(dir, PREFS_FILE), "utf8"); } catch { return ""; }
+  const section = text.split(/^(?=## )/m).find(s => s.startsWith(PREFS_SECTION)) ?? "";
+  const items = section.split(/\r?\n/).filter(l => l.startsWith("- ")).slice(0, 30).map(l => l.slice(0, 220));
+  if (!items.length) return "";
+  return `
+
+## {{usuario}}'s standing preferences (every project)
+{{usuario}} already taught these: follow them without asking again. A request that says otherwise wins for that request. Source: \`${dir.replace(/\\/g, "/")}/${PREFS_FILE}\`.
+${items.join("\n")}
+`;
+}
+
 /** Arquivo do agente no formato do Claude Code: sem os campos do Office e com os nomes preenchidos. */
-export function renderForClaude(doc: AgentDoc, vars: Record<string, string>) {
-  const policy = CODEX_POLICY[codexMode()];
+export function renderForClaude(doc: AgentDoc, vars: Record<string, string>, prefs = preferences()) {
+  const policy = CODEX_POLICY[codexMode()] + prefs;
   const m = doc.text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!m) return fill(doc.text + policy, vars);
   const fm = m[1].split(/\r?\n/).filter(l => {
@@ -168,7 +188,16 @@ prioridade: normal
 
 Descreva o que você quer.
 `;
+const MODELO_PREFS = `# Preferências
+
+O Office lê só os itens da primeira seção, ao abrir o \`claude --office\`. Um item por linha, curto.
+
+${PREFS_SECTION}
+
+## A confirmar
+`;
 export function prepareVault(dir: string) {
+  const p = join(dir, PREFS_FILE); mkdirSync(dir, { recursive: true }); if (!existsSync(p)) writeFileSync(p, MODELO_PREFS);
   for (const d of ["00-Pedidos", "Projetos", "Equipe", "Arquivo", "90-Relatorios"]) mkdirSync(join(dir, d), { recursive: true });   // layout: server/cofre.ts
   const q = join(dir, "Quadro.base"); if (!existsSync(q)) writeFileSync(q, QUADRO);
   const m = join(dir, "00-Pedidos", "_Modelo.md"); if (!existsSync(m)) writeFileSync(m, MODELO);
@@ -182,9 +211,10 @@ export function writeOfficeVault() {
   return dir;
 }
 
-/** Plugins desligados só nas sessões do Office (lista vazia: nada a desligar; impeccable fica ligado, Pedro e Igor o usam no front-end).
+/** Plugins desligados só nas sessões do Office: cada skill que eles listam custa contexto em todo agente.
+ *  impeccable fica ligado (Pedro e Igor o usam no front-end). vercel desligado a pedido do usuário em 2026-12-03.
  *  O ponytail foi removido do projeto em 2026-11-30 (testado: sem economia de tokens). */
-export const OFFICE_DISABLED_PLUGINS: string[] = [];
+export const OFFICE_DISABLED_PLUGINS: string[] = ["vercel@claude-plugins-official"];
 export const OFFICE_SETTINGS_FILE = join(homedir(), ".escritorio-virtual", "office-settings.json");
 export function writeOfficeSettings() {
   mkdirSync(join(homedir(), ".escritorio-virtual"), { recursive: true });
