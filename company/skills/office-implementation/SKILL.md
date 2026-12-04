@@ -13,6 +13,7 @@ A brief starting with `Mode: express` is a small tweak, and this section replace
 If it turns out to need new logic, more than 3 source files, a diagnosis, input handling, login or personal data: change nothing more and return `NOT EXPRESS: <reason>`.
 
 Read one reference, only if the task touches it:
+- the brief or the project has `.biblioteca/prompt.md` (bought ProfitizeBuild prompt): read it whole before anything, it is the spec; `Skill office-profitize`, follow "Building from a prompt" and its delivery checks
 - API, business rule, database, integration → [reference/backend.md](reference/backend.md)
 - screen, component, form, state → [reference/frontend.md](reference/frontend.md)
 - a new look with no design system or reference to follow → [reference/visual-direction.md](reference/visual-direction.md) (the identity and imagery are Pedro (office-designer)'s)

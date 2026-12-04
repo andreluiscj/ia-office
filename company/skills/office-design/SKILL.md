@@ -9,6 +9,7 @@ Read one reference, only if the task touches it:
 - the professional rules (mode, hierarchy, type, color, motion, **ambient effects: when smoke/steam fits and when not**, performance, a11y, the refuse list) → [reference/pro-practices.md](reference/pro-practices.md) (read the sections you need)
 - identity, type, color, layout, illustration style → [reference/craft.md](reference/craft.md)
 - making, prompting, optimizing and placing images → [reference/images.md](reference/images.md)
+- **a `.biblioteca/prompt.md` in the project or in the brief:** it is the approved direction. `Skill office-profitize`, follow "Building from a prompt"; do not invent another identity or run Impeccable's new-world steps.
 - **an animated, professional, new or redesigned site: `Skill office-web-pro` first (mandatory pipeline with gates)**, then:
 - a website, landing page or any animated/3D front-end (reference-first method, Pedro + Igor in parallel, scroll animation, 3D) → [reference/web-experience.md](reference/web-experience.md)
 

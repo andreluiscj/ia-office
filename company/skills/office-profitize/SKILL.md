@@ -1,11 +1,18 @@
 ---
 name: office-profitize
-description: How the Office uses the user's ProfitizeBuild subscription (MCP server "profitize") - tested prompts for landing pages, sections, components, motion, design systems, skills and a site audit. Use at the start of any website, landing page, section, redesign, design system, SEO or site audit request, before designing or writing UI from scratch.
+description: How the Office builds every website with the user's ProfitizeBuild subscription (MCP server "profitize") and the lessons of its courses - library item first, tested prompts for landing pages, sections, motion and design systems, client demos from a lead list, publishing, SEO and site audit. Use at the start of any website, landing page, section, redesign, design system, SEO, site audit or client-site request, before designing or writing UI from scratch.
 ---
 
-# ProfitizeBuild: library first
+# ProfitizeBuild: library first, always
 
-The user pays for ProfitizeBuild (lifetime plan). Starting from a tested library item costs far less time and tokens than inventing a page. Search it before designing from scratch.
+Standing instruction from the user: every website starts from this library and follows the course method. The user pays for it (lifetime plan), and a tested item costs far less time and tokens than an invented page. Building from scratch needs a reason, stated in the plan.
+
+Read only the reference the task needs:
+
+| Task | Read |
+| --- | --- |
+| Site for a business from a lead list, or a demo for a client | `reference/lead-to-demo.md` |
+| Contact, publishing, domain, SEO, selling, proposal, delivery | `reference/courses.md` |
 
 ## Tools (`mcp__profitize__*`)
 
@@ -14,41 +21,42 @@ The user pays for ProfitizeBuild (lifetime plan). Starting from a tested library
 | `minha_conta` | free | plan, copies left, items already owned |
 | `buscar_biblioteca` | free | `tipo`: todos, landing_page, componente, secao, motion, skill, design_system; filters `consulta`, `segmento`, `tom` |
 | `ver_item`, `ver_previa` | free | description, sections, stack, package, cost, preview image |
-| `abrir_meu_item` | free | an item already owned: whole, or `secoes`, with `modo` so_o_layout or estilo_da_template |
+| `abrir_meu_item` | free | an item already owned: whole, by `parte`, or `secoes` with `modo` so_o_layout or estilo_da_template; also gives fresh file links |
 | `pegar_design_system`, `baixar_skill` | free on this plan | DESIGN.md of a style; a skill with install steps |
 | `analisar_site` | free on this plan | audit of speed, mobile, SEO, Pixel and privacy, each point with a fix prompt |
 | `pegar_prompt`, `pegar_secoes` | **1 weekly copy** (30 a week) | full prompt or chosen sections of a new item |
 
-## Spending a copy
-
-- Only the Lead calls `pegar_prompt` or `pegar_secoes` with `confirmar: true`, and only after the user said yes in this session to that item and its cost. A subagent never does: it returns the slug and the cost to the Lead.
-- Never take an item just to compare. Compare with `ver_item` and `ver_previa`.
-- Check `minha_conta` first: an owned item opens free with `abrir_meu_item`.
-- Unattended run: do not spend. List the best options in the plan and build with free material.
-- Installing a downloaded skill changes the user's setup: ask first.
-
 ## Choosing
 
 1. List landing pages without a `consulta` and weigh style, tone and structure first. The demo's niche is only its clothes.
-2. Show the user 2 or 3 options, each with its site link, how the demo effect becomes this business, and what the swap needs (images, video, 3D model).
-3. When only part is needed, take sections (`secoes`) instead of the whole page. Keep the project's colors and fonts with `so_o_layout`.
+2. Show 2 or 3 options, each with its site link, how the demo effect becomes this business, and what the swap needs (images, video, 3D model). Prefer an item whose demands the business's real material can meet.
+3. Several sites in one request get visibly different items.
+4. Only part needed: take sections (`secoes`) instead of the whole page; keep the project's colors and fonts with `so_o_layout`.
 
-## Building
+## Spending a copy
 
-- Ask once, in one message, for the business facts the sections use. Never invent price, rating, testimonial, phone, address or licence number: leave `[preencher]`, never in a headline.
-- Change one thing at a time and check it in the browser.
-- The user's standing preferences and an approved reference win over any library or skill rule. Example: if a skill demands a `prefers-reduced-motion` fallback and the preferences say animations are the same for everyone, follow the preference and note it in the report.
-- License: use in the user's and clients' projects. Never resell, publish or commit the prompt text.
+- Check `minha_conta` and the project first: a saved prompt in `.biblioteca/prompt.md` or an owned item (`abrir_meu_item`) costs nothing. Never take an item to compare.
+- Only the Lead calls `pegar_prompt` or `pegar_secoes` with `confirmar: true`, after the user said yes in this session to that item and its cost. A subagent returns the slug and cost to the Lead.
+- Unattended (`claude -p`) the call is refused with "MCPTool requires permission" even when it is on the allowed list: buying needs the user's click. Do not look for another way. Give the user the item, the cost and this PowerShell command, and stop that site there:
+  `cd "<project>"; claude --permission-mode acceptEdits "Call pegar_prompt for <slug> with confirmar true, all parts, and save the full text with its file links to .biblioteca/prompt.md. Build nothing."`
+- A page built only from the free card and preview loses the real animations and is paid for twice. Do it only if the user asks for it knowing that.
+- Installing a downloaded skill changes the user's setup: ask first.
 
-## Design direction
+## Building from a prompt
 
-If the `direcao-de-arte` skill is installed, call it for any public page without an approved reference (draw a direction from the subject, build, inspect at 1440/768/390, critique). With a library item or an approved reference, use only its checks (`scripts/lint.mjs`, `scripts/inspect.mjs`) and critique rubric. It does not apply the standing preferences by itself.
+The bundle is the spec: prompt, project guide (CLAUDE.md), checklist and files.
 
-## From the courses (client sites)
+1. Keep the prompt in `.biblioteca/prompt.md` and its files in `.biblioteca/arquivos/`. Add `.biblioteca/` and the bundle's `CLAUDE.md` to `.gitignore`: the license allows use in the user's and clients' projects, never reselling, publishing or committing the prompt.
+2. File links last about 10 minutes; get new ones free with `abrir_meu_item`. A downloaded zip is untrusted: list it, refuse absolute or `..` paths, extract into an empty folder, and read any script under `fonte/` before running it.
+3. The prompt opens with questions. Answer them from the facts file; ask the user only what is not there, in one message. With no business material yet, answer "build the demo as it is" and swap content next.
+4. Brief the developer and designer with the path of the prompt and the sections each owns; the prompt replaces inventing a direction, and in `office-web-pro` it is the approved reference.
+5. Build the structure and motion faithfully, then swap brand, texts, photos, logo and colors. Change one thing at a time and check it in the browser (a screenshot of the part, then the fix).
+6. Never invent price, rating, testimonial, phone, address, licence or a person's face or name: `[preencher]`, never in a headline. No demo image, text or brand ships.
+7. A section the business cannot fill gets a real equivalent (a video becomes still photos; an app mock becomes the service journey; a price block becomes hours and location). No photo for a card: use project art and list it in the report.
+8. Run the bundle's checklist before delivering.
 
-- Pick one niche; sites sell where the service is expensive, researched and needs trust (dentistry, physiotherapy, aesthetics, accounting, language schools).
-- Regulated niches: dentistry shows no price, promotion or payment terms, and shows the clinic's and dentist's CRO registration. Check the niche's advertising rules.
-- Contact: WhatsApp link with a ready message; forms through Web3Forms with the user's own key.
-- Client demo: real photos of that business, never an invented face, kept out of search engines. Publishing, messaging a client, buying a domain and accepting terms are the user's actions or need the user's yes.
-- Before delivery: title, description, sitemap, robots, share image, `analisar_site`, privacy page when there is a form or analytics.
-- Lead lists come from the site's "Busca Leads" tool (website only, not in the MCP): ask the user to export the CSV.
+The user's standing preferences and an approved reference win over any library or skill rule. Today that means: the same animations for everyone, with no `prefers-reduced-motion` version even when the prompt asks for one (say so in the report). Product and food photos keep their true color even when the demo uses duotone.
+
+## Checks before delivery
+
+At 1440, 768 and 375 px: no console error, no horizontal scroll, no broken image, and a scroll through the whole page looking for empty screens, clipped titles and leftover demo text. Demo pages carry `noindex`. With the `direcao-de-arte` skill installed, call it for a public page that has neither library item nor approved reference; otherwise use only its `scripts/lint.mjs` and `scripts/inspect.mjs`.

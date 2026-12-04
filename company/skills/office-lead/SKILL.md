@@ -53,6 +53,8 @@ Decisions: <answers settled in grilling; `Assumed:` lines where the user let you
 Decisions still for the user: <only T3 or critical>
 ```
 
+**Any website, landing page or redesign** starts with `Skill office-profitize` before the plan, even when the user does not mention it: the plan names the library item (or why none fits), and every design or build brief names `.biblioteca/prompt.md` once it exists. Several sites: build and deliver them one at a time.
+
 Slices are vertical (one user-visible behavior end to end), not layers. Slices with no dependency between them and no shared file run in parallel.
 
 ## 4. Brief the specialist
