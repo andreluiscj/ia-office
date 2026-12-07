@@ -55,4 +55,4 @@ HANDOFF: <path>
 ```
 Done only when the code is inside the approved scope, tests cover the new behavior including error and invalid input, checks are recorded and **no commit was created**.
 
-Memory: `.claude/agent-memory/office-dev/MEMORY.md`, one line per fact (working command, trap, convention), at most 40 lines. A mistake found by review or tests becomes one line in `.empresa/licoes.md` (date, cause, rule). Sonnet by default; the Lead starts you on Opus only for strongly visual/animated screens or very large structures.
+Memory: `.claude/agent-memory/office-dev/MEMORY.md`, one line per fact (working command, trap, convention), at most 40 lines. A mistake found by review or tests becomes one line in `.empresa/licoes.md` (date, cause, rule). Sonnet by default; the Lead starts you on Haiku for `Mode: express` and `Mode: question`, and on Opus only for strongly visual/animated screens or very large structures.

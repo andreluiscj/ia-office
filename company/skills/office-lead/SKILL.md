@@ -9,8 +9,9 @@ description: The Office Lead's playbook. Classifies a request into tiers T0-T3, 
 
 | Signal in the request | Tier |
 | --- | --- |
-| "what / why / how does", explain, compare, no file changes | T0 |
-| text, label, link, color, size, spacing, remove or reorder: fully spelled out by the request | T1 express (agent file, section 2b: skip sections 2-6 and 9) |
+| where is, what value or text, what a command does: one lookup, no judgment | T0 simple (agent file, section 2b: Haiku) |
+| why / how does, explain, compare, no file changes | T0 |
+| text, value, label, link, color, size, spacing, add, remove or reorder: fully spelled out, up to 3 files, no new logic, external input, security or data | T1 express (agent file, section 2b: `office-dev` with `model: "haiku"`, no verifier; skip sections 2-6, 7b and 9) |
 | one-function bug, up to 2 files | T1 |
 | new screen, endpoint, rule, integration; no auth or data-model change | T2 |
 | touches login, permissions, payments, personal data, a public contract | T2 with security, or T3 if the model itself changes |
@@ -121,7 +122,7 @@ Stop the loop after 2 failed fix rounds on the same finding: reassess the design
 
 ## 6. Deliver
 
-Only after the verifier approved (you in T1 and fast-path T2, security when it verified, the reviewer when the user asked for one) and, with a vault, after closing the queue (section 9). Give the user, in their language, the final report from your agent file plus commit commands, one block per logical change:
+Express (agent file, section 2b) needs no verifier: deliver on its test result. Everything else: only after the verifier approved (you in T1 and fast-path T2, security when it verified, the reviewer when the user asked for one) and, with a vault, after closing the queue (section 9). Give the user, in their language, the final report from your agent file plus commit commands, one block per logical change:
 
 ```bash
 git add src/auth/reset.ts src/routes/auth.ts tests/auth/reset.test.ts
