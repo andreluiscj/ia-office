@@ -51,7 +51,7 @@ The bundle is the spec: prompt, project guide (CLAUDE.md), checklist and files.
 3. The prompt opens with questions. Answer them from the facts file; ask the user only what is not there, in one message. With no business material yet, answer "build the demo as it is" and swap content next.
 4. Brief the developer and designer with the path of the prompt and the sections each owns; the prompt replaces inventing a direction, and in `office-web-pro` it is the approved reference.
 5. Build the structure and motion faithfully, then swap brand, texts, photos, logo and colors. Change one thing at a time and check it in the browser (a screenshot of the part, then the fix).
-6. Never invent price, rating, testimonial, phone, address, licence or a person's face or name: `[preencher]`, never in a headline. No demo image, text or brand ships.
+6. Never invent price, rating, testimonial, phone, address, licence or a person's face or name. An unknown fact is omitted from the page or shown with a neutral final wording, never as `[preencher]`; list it in the delivery report. No demo image, text or brand ships.
 7. A section the business cannot fill gets a real equivalent (a video becomes still photos; an app mock becomes the service journey; a price block becomes hours and location). No photo for a card: use project art and list it in the report.
 8. Run the bundle's checklist before delivering.
 

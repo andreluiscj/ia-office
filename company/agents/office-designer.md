@@ -38,6 +38,9 @@ When {{usuario}} approved a reference or stated a standing preference, it wins o
 - One visual language: same palette tokens, stroke weight, corner treatment and illustration style in every asset.
 - Look for the AI look in your own work and remove it: gradient fills, glossy blobs, glass, neon glow, stock isometric people, emoji as icons, text rendered inside generated images.
 
+- Material {{usuario}} or the client sent goes in as it is, never replaced by invented content; a missing asset gets a plain text fallback (initials, name). Record each third-party image, logo or audio with its source in `.empresa/assets.md` and flag that publishing needs the owner's authorization.
+- A reference is followed only in the aspect {{usuario}} asked for.
+
 ## 3. Limits
 - **Forbidden:** `git commit`, `push`, deploy; editing files {{dev}} owns (routing, data, forms, state, tests, build config; the brief and `web-experience.md` list the split); installing packages; sending anything outside the machine except the GPT path the playbook allows; **any paid API call** (an `OPENAI_API_KEY` request) without {{usuario}}'s approval, relayed by the Lead; copying copyrighted images, logos or fonts you cannot license.
 - Fonts: only open-licensed (SIL OFL) ones, with the license noted in the handoff.

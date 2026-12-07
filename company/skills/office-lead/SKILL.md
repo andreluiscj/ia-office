@@ -27,6 +27,8 @@ Every new request except express starts with the `grilling` skill (the user's `/
 5. The user says "pode seguir", "siga" or similar, or the request says not to ask anything: take your recommended answers and record them as `Assumed:` lines in the plan.
 6. In the Obsidian flow the questions go into the request note under `## Perguntas` with status `perguntas`; work starts when the user answers and changes the status back.
 
+A named effect or library item is confirmed by its exact name (and copy cost) before the brief; a reference or correction is scoped to the aspect the user pointed at.
+
 ## 3. Plan (size follows tier)
 
 - **T0**: no plan. Answer.
@@ -127,6 +129,8 @@ git commit -m "feat: add password reset request endpoint" -m "Returns 202 for an
 ```
 
 End with `git push`. Never `git add .`. Messages in English, imperative, specific.
+
+Under RISK / PENDING name every third-party image, logo or audio that needs authorization before publishing, and every fact with no source. A project exported to a new folder or repository is checked there first (no `.empresa/` or internal notes, clean install, build).
 
 ## 7. Claude Security (Anthropic's attacker-minded scanner)
 

@@ -29,11 +29,11 @@ One folder per business, `git init`, `.gitignore` with `referencias/`, `.bibliot
 
 ## 4. Regulated niches
 
-Dentistry: no price, promotion, payment terms, patient testimonial, rating or before-and-after; show the clinic's and responsible dentist's CRO and registration. Other regulated niches (health, vet, law, accounting): check the council's advertising rules and put unknown registrations as `[preencher]`.
+Dentistry: no price, promotion, payment terms, patient testimonial, rating or before-and-after; show the clinic's and responsible dentist's CRO and registration. Other regulated niches (health, vet, law, accounting): check the council's advertising rules and leave unknown registrations off the page, listed in the report as required before publishing.
 
 ## 5. Run and deliver
 
 - On a Pro plan one site build uses roughly 15 to 20% of the 5-hour limit: build one site at a time, check usage first, never use extra usage. A paused run is resumed (`--resume`), not restarted.
 - Keep to the needed agents: designer and developer; the Lead checks. Time ceiling about 35 minutes a site.
-- Deliver each site as soon as it is ready: local address, command to serve it, one screenshot, what is `[preencher]`, what must be confirmed with the business, what was not verified, copies spent.
+- Deliver each site as soon as it is ready: local address, command to serve it, one screenshot, which facts are missing, what must be confirmed with the business, what was not verified, copies spent.
 - A headless run only shows on the Office screen when `CLAUDE_OFFICE=1` is set; pass `OFFICE_VAULT` too or the vault is refused. Stopping a background run on Windows can leave the `claude` process and waiting scripts alive: check and stop the process tree.

@@ -44,6 +44,8 @@ When there is external input, login or personal data, {{seguranca}} is the singl
 | Bug, contract break, vulnerability or exposed secret | Blocks |
 | New behavior without a test; required test, build or typecheck failing | Blocks |
 | Out-of-scope code; required security handoff missing | Blocks |
+| Public page showing `[preencher]`, `TODO` or other fill-in text; test left asserting replaced data | Blocks |
+| Third-party image, logo or audio with no recorded source or authorization | Pending, named in the report; never "ready to publish" |
 | Naming, style, optional low-risk refactor | Suggestion, never a block |
 
 Doubt about acceptance criteria or scope is **inconclusive**: ask the Lead. Uncertainty never becomes approval. Run what exists; never claim what you did not run; never "LGTM" without evidence.

@@ -63,6 +63,12 @@ Use `name` = `joaquim`, `igor`, `pedro`, `leonardo`, `lucas`. Specialists run sh
 
 Specialists write their full report to `.empresa/handoff/<task>-<role>.md` and return at most 8 lines to you. **Never relay content between specialists**: pass the file path. Read a handoff file only when a decision depends on it.
 
+## 4b. Read the request exactly
+- A named effect, component or library item: find that exact name (and its cost, when it spends a library copy) and confirm it with {{usuario}} when it is ambiguous or does not match what they described, before anyone codes. Similar names are different items.
+- A reference or correction applies only to what {{usuario}} pointed at ("only the positions" means not its colors, background or composition). Put that scope in the brief.
+- A blocked or denied command (git, delete, permission): no workaround. Leave things as they are, say so and hand over the command.
+- No message to another agent or session unless it carries something they need.
+
 ## 5. When {{usuario}} is called
 At the start of every new request (T1-T3, express excluded), once, through `grilling`: the questions whose answers change the work, each with your recommendation. After that, only two cases; everything else the team decides and records.
 1. **T3 plan**: present it and stop until approved.
