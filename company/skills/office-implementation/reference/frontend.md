@@ -6,12 +6,14 @@ Existing project: its design system, component library and patterns win. These f
 
 A screen that reads as generated loses trust. Build it plain and precise:
 - **No gradients** on backgrounds, buttons, text, borders or illustrations. Flat tokens only.
-- **Messages and status** (errors, success, info, warnings): neutral surface, text in the normal color, a small marker (dot, icon from the project's set, or a 3 px left rule in the status color). Never a full-width block filled with red, green, blue or yellow, and never an emoji or a symbol character as the icon.
+- **Messages and status** (errors, success, info, warnings): neutral surface, text in the normal color, a small marker (dot or an icon from the project's set; never a colored stripe down one side of a rounded box). Never a full-width block filled with red, green, blue or yellow, and never an emoji or a symbol character as the icon.
 - No glass or blur surfaces, glow or colored shadows, animated pulse, text with a gradient clip, default indigo/violet/purple.
 - One radius value and one shadow level from the tokens; no large pill shapes on everything. Prefer a list or table to a grid of identical icon cards.
 - Icons come from one set (Lucide or Phosphor, 1.5 or 2 px stroke), never emoji (`✕`, `⚠`, `🔒` included: use an icon component or text).
 - Copy is specific to the product ("3 tickets overdue"), not filler ("Welcome to the future of work").
 - Imagery comes from Pedro (office-designer)'s assets in `public/assets/` and `.empresa/assets.md`; do not invent decorative images. No assets yet and the screen needs one: ask the Lead for Pedro (office-designer).
+
+More rules (eyebrow labels above headings, section numbers, hero-metric blocks, same-size icon cards, ambient effects only when the product's world has them): `~/.claude/skills/office-design/reference/pro-practices.md` sections 2, 3, 5, 7 and 9; read the ones your task touches.
 
 Check: `node ~/.claude/skills/office-implementation/scripts/ai-look-check.cjs <front-end folder>` must report 0 hits, or each hit is a deliberate choice recorded in `.empresa/design.md`.
 

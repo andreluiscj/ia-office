@@ -15,6 +15,8 @@ const RULES = [
   ["emoji used as UI icon or bullet", /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}✨]/u],
   ["full-width tinted message banner", /\b(alert|banner|notice|callout|toast)[\w-]*\b[^{}]*\{[^}]*background(-color)?:\s*(?!none|transparent|inherit|var\(--(surface|bg|panel|card)\b)\S/i],
   ["oversized radius (>= 20px) / pill everywhere", /border-radius:\s*(2[0-9]|[3-9][0-9])px|\brounded-(2xl|3xl)\b/i],
+  ["one-sided colored stripe on a box (side-stripe)", /border-(left|right|inline-start|inline-end):\s*[2-9]px\s+solid/i],
+  ["eyebrow / kicker label above a heading", /class(Name)?=["'][^"']*(eyebrow|kicker|overline)|\.(eyebrow|kicker|overline)\s*\{/i],
   ["gradient/animated text or pulse glow", /bg-clip-text|text-transparent|-webkit-background-clip:\s*text|animate-pulse/i],
 ];
 

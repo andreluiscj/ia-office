@@ -42,7 +42,7 @@ function stopApp() {
 
 (async () => {
   await startApp();
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
   let problems = 0;
   for (const [w, h] of WIDTHS) {
     // reducedMotion: entrance animations would otherwise be captured mid-fade
